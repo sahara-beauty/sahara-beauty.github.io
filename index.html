@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahara Beauty</title>
+<meta name="description" content="Cosmétiques marocains : savon beldi, nila, huiles et packs. Livraison gratuite dès 300 DH.">
+<meta name="theme-color" content="#f9b9d0">
+<meta property="og:title" content="Sahara Beauty | كنوز الصحراء المغربية">
+<meta property="og:description" content="Savon beldi, nila, huiles et packs. Livraison gratuite dès 300 DH.">
+<meta property="og:image" content="https://elmadini-zineb.github.io/sahara-beauty/images/partage.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="annonce" data-t="annonce">Livraison gratuite dès 300 DH d'achat, partout au Maroc</p>
+
+<header>
+  <a class="marque" href="#accueil"><img src="images/logo.png" alt="" width="52" height="52"><span>Sahara Beauty</span></a>
+  <nav>
+    <a href="#promos" data-t="navPromos">Promotions</a>
+    <a href="#packs" data-t="navPacks">Packs</a>
+    <a href="#produits" data-t="navProduits">Produits</a>
+  </nav>
+  <div class="langues" role="group" aria-label="Langue / اللغة">
+    <button type="button" id="btn-fr" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+    <button type="button" id="btn-ar" data-lang="ar" lang="ar">عربي</button>
+  </div>
+  <button type="button" class="panier" id="btn-panier">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8"/></svg>
+    <span data-t="panier">Panier</span><b id="compteur">0</b>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="texte">
+      <h1 data-t="titre">Les trésors de beauté du Sahara marocain</h1>
+      <p data-t="intro">Savon beldi, nila, eau de rose et huiles : tout pour votre rituel hammam, à la maison.</p>
+      <div class="actions">
+        <a class="btn" href="#promos" data-t="voirPromos">Voir les promotions</a>
+        <a class="btn clair" href="#packs" data-t="voirPacks">Découvrir les packs</a>
+      </div>
+    </div>
+    <div class="arche"><img src="images/plateau-rose.webp" alt="Plateau de soins à la rose Sahara Beauty" fetchpriority="high"></div>
+  </section>
+
+  <section class="promos" id="promos">
+    <div class="tete"><h2 data-t="hPromos">Promotions du moment</h2><p data-t="sPromos">Des petits prix pour une durée limitée.</p></div>
+    <div class="grille" id="g-promos"></div>
+  </section>
+
+  <section class="livraison">
+    <p class="gros"><span id="seuil">300</span> <span data-t="dh">DH</span></p>
+    <div><h2 data-t="hLiv">Et la livraison est offerte</h2>
+    <p data-t="sLiv">Dépassez 300 DH d'achat et nous livrons gratuitement. Votre panier vous dit combien il reste.</p></div>
+  </section>
+
+  <section class="packs" id="packs">
+    <div class="tete"><h2 data-t="hPacks">Nos packs</h2><p data-t="sPacks">À offrir, ou à garder pour soi.</p></div>
+    <div class="grille trois" id="g-packs"></div>
+  </section>
+
+  <section id="produits">
+    <div class="tete"><h2 data-t="hProduits">Tous les produits</h2></div>
+    <div class="filtres" id="filtres"></div>
+    <div class="grille" id="g-produits"></div>
+  </section>
+
+  <section class="gros-vente">
+    <img src="images/plateau.webp" alt="" loading="lazy">
+    <div><h2 data-t="hGros">Vous revendez ? Passez au prix de gros</h2>
+    <p data-t="sGros">Commandes en gros à partir de 300 DH, avec livraison dans toutes les villes du Maroc.</p>
+    <button type="button" class="btn clair" id="btn-gros" data-t="bGros">Demander les tarifs de gros</button></div>
+  </section>
+</main>
+
+<footer>
+  <img src="images/logo.png" alt="Sahara Beauty" width="96" height="96" loading="lazy">
+  <p data-t="pied">Produits de soin pour le corps et la peau, du Maroc.</p>
+  <a href="https://www.instagram.com/sahara.beauty_ma/" target="_blank" rel="noopener">Instagram <bdi>@sahara.beauty_ma</bdi></a>
+</footer>
+
+<dialog id="tiroir" aria-labelledby="t-panier">
+  <div class="t-tete"><h2 id="t-panier" data-t="hPanier">Votre panier</h2><button type="button" id="fermer" data-t="fermer">Fermer</button></div>
+  <div class="jauge"><p id="j-texte"></p><div><i id="j-barre"></i></div></div>
+  <ul id="lignes"></ul>
+  <div class="t-pied">
+    <p class="total"><span data-t="total">Total</span><strong id="total"></strong></p>
+    <p class="note" id="note"></p>
+    <button type="button" class="btn large" id="commander"></button>
+    <p class="note" id="aide"></p>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="produits.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
